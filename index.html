@@ -30,6 +30,8 @@
     --cat-broadcast-tint: rgba(234, 88, 12, 0.10);
     --cat-leave: #7C3AED;
     --cat-leave-tint: rgba(124, 58, 237, 0.10);
+    --cat-onetv: #E11D48;
+    --cat-onetv-tint: rgba(225, 29, 72, 0.10);
 
     --shadow: 0 10px 30px rgba(24, 24, 27, 0.14);
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -58,6 +60,8 @@
       --cat-broadcast-tint: rgba(251, 146, 60, 0.16);
       --cat-leave: #A78BFA;
       --cat-leave-tint: rgba(167, 139, 250, 0.16);
+      --cat-onetv: #FB7185;
+      --cat-onetv-tint: rgba(251, 113, 133, 0.16);
 
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
@@ -243,6 +247,7 @@
   .cat-chip[data-cat="internal"].active { border-color: var(--cat-internal); color: var(--cat-internal); background: var(--cat-internal-tint); }
   .cat-chip[data-cat="broadcast"].active { border-color: var(--cat-broadcast); color: var(--cat-broadcast); background: var(--cat-broadcast-tint); }
   .cat-chip[data-cat="leave"].active { border-color: var(--cat-leave); color: var(--cat-leave); background: var(--cat-leave-tint); }
+  .cat-chip[data-cat="onetv"].active { border-color: var(--cat-onetv); color: var(--cat-onetv); background: var(--cat-onetv-tint); }
 
   /* Main Workspace */
   .workspace {
@@ -365,6 +370,7 @@
   .ev-pill.cat-internal { --c: var(--cat-internal); --ct: var(--cat-internal-tint); }
   .ev-pill.cat-broadcast { --c: var(--cat-broadcast); --ct: var(--cat-broadcast-tint); }
   .ev-pill.cat-leave { --c: var(--cat-leave); --ct: var(--cat-leave-tint); }
+  .ev-pill.cat-onetv { --c: var(--cat-onetv); --ct: var(--cat-onetv-tint); }
 
   .ev-pill.status-confirmed {
     background: var(--c);
@@ -557,6 +563,7 @@
   .ev-card.cat-internal { border-left: 4px solid var(--cat-internal); }
   .ev-card.cat-broadcast { border-left: 4px solid var(--cat-broadcast); }
   .ev-card.cat-leave { border-left: 4px solid var(--cat-leave); }
+  .ev-card.cat-onetv { border-left: 4px solid var(--cat-onetv); }
 
   .ev-card-top {
     display: flex;
@@ -582,6 +589,7 @@
   .cat-internal .tag-cat { background: var(--cat-internal-tint); color: var(--cat-internal); }
   .cat-broadcast .tag-cat { background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
   .cat-leave .tag-cat { background: var(--cat-leave-tint); color: var(--cat-leave); }
+  .cat-onetv .tag-cat { background: var(--cat-onetv-tint); color: var(--cat-onetv); }
 
   .tag-status {
     font-size: 10.5px;
@@ -741,6 +749,7 @@
   .choice-pill.active[data-val="internal"] { border-color: var(--cat-internal); background: var(--cat-internal-tint); color: var(--cat-internal); }
   .choice-pill.active[data-val="broadcast"] { border-color: var(--cat-broadcast); background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
   .choice-pill.active[data-val="leave"] { border-color: var(--cat-leave); background: var(--cat-leave-tint); color: var(--cat-leave); }
+  .choice-pill.active[data-val="onetv"] { border-color: var(--cat-onetv); background: var(--cat-onetv-tint); color: var(--cat-onetv); }
   .choice-pill.active[data-val="confirmed"] { border-color: var(--text); background: var(--text); color: var(--bg); }
   .choice-pill.active[data-val="draft"] { border: 1.5px dashed var(--text); background: var(--surface-2); color: var(--text); }
 
@@ -819,6 +828,7 @@
       <button class="cat-chip" data-cat="internal"><span class="dot"></span>내부 회의</button>
       <button class="cat-chip" data-cat="broadcast"><span class="dot"></span>방송</button>
       <button class="cat-chip" data-cat="leave"><span class="dot"></span>연차</button>
+      <button class="cat-chip" data-cat="onetv"><span class="dot"></span>원티비 녹화</button>
     </div>
   </section>
 
@@ -873,6 +883,7 @@
         <button type="button" class="choice-pill" data-val="internal">내부 회의</button>
         <button type="button" class="choice-pill" data-val="broadcast">방송</button>
         <button type="button" class="choice-pill" data-val="leave">연차</button>
+        <button type="button" class="choice-pill" data-val="onetv">원티비 녹화</button>
       </div>
     </div>
 
@@ -915,7 +926,8 @@
     meeting: "거래처 미팅",
     internal: "내부 회의",
     broadcast: "방송",
-    leave: "연차"
+    leave: "연차",
+    onetv: "원티비 녹화"
   };
 
   const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
