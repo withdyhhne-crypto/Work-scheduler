@@ -1019,6 +1019,9 @@
 
   function sortEvents(arr) {
     return arr.slice().sort((a, b) => {
+      const la = a.category === "leave" ? 0 : 1;
+      const lb = b.category === "leave" ? 0 : 1;
+      if (la !== lb) return la - lb;
       if (a.status !== b.status) return a.status === "confirmed" ? -1 : 1;
       const ta = a.time || "99:99";
       const tb = b.time || "99:99";
