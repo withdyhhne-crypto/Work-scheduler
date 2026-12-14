@@ -28,6 +28,8 @@
     --cat-internal-tint: rgba(5, 150, 105, 0.10);
     --cat-broadcast: #EA580C;
     --cat-broadcast-tint: rgba(234, 88, 12, 0.10);
+    --cat-leave: #7C3AED;
+    --cat-leave-tint: rgba(124, 58, 237, 0.10);
 
     --shadow: 0 10px 30px rgba(24, 24, 27, 0.14);
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -54,6 +56,8 @@
       --cat-internal-tint: rgba(52, 211, 153, 0.16);
       --cat-broadcast: #FB923C;
       --cat-broadcast-tint: rgba(251, 146, 60, 0.16);
+      --cat-leave: #A78BFA;
+      --cat-leave-tint: rgba(167, 139, 250, 0.16);
 
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
@@ -238,6 +242,7 @@
   .cat-chip[data-cat="meeting"].active { border-color: var(--cat-meeting); color: var(--cat-meeting); background: var(--cat-meeting-tint); }
   .cat-chip[data-cat="internal"].active { border-color: var(--cat-internal); color: var(--cat-internal); background: var(--cat-internal-tint); }
   .cat-chip[data-cat="broadcast"].active { border-color: var(--cat-broadcast); color: var(--cat-broadcast); background: var(--cat-broadcast-tint); }
+  .cat-chip[data-cat="leave"].active { border-color: var(--cat-leave); color: var(--cat-leave); background: var(--cat-leave-tint); }
 
   /* Main Workspace */
   .workspace {
@@ -359,6 +364,7 @@
   .ev-pill.cat-meeting { --c: var(--cat-meeting); --ct: var(--cat-meeting-tint); }
   .ev-pill.cat-internal { --c: var(--cat-internal); --ct: var(--cat-internal-tint); }
   .ev-pill.cat-broadcast { --c: var(--cat-broadcast); --ct: var(--cat-broadcast-tint); }
+  .ev-pill.cat-leave { --c: var(--cat-leave); --ct: var(--cat-leave-tint); }
 
   .ev-pill.status-confirmed {
     background: var(--c);
@@ -550,6 +556,7 @@
   .ev-card.cat-meeting { border-left: 4px solid var(--cat-meeting); }
   .ev-card.cat-internal { border-left: 4px solid var(--cat-internal); }
   .ev-card.cat-broadcast { border-left: 4px solid var(--cat-broadcast); }
+  .ev-card.cat-leave { border-left: 4px solid var(--cat-leave); }
 
   .ev-card-top {
     display: flex;
@@ -574,6 +581,7 @@
   .cat-meeting .tag-cat { background: var(--cat-meeting-tint); color: var(--cat-meeting); }
   .cat-internal .tag-cat { background: var(--cat-internal-tint); color: var(--cat-internal); }
   .cat-broadcast .tag-cat { background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
+  .cat-leave .tag-cat { background: var(--cat-leave-tint); color: var(--cat-leave); }
 
   .tag-status {
     font-size: 10.5px;
@@ -732,6 +740,7 @@
   .choice-pill.active[data-val="meeting"] { border-color: var(--cat-meeting); background: var(--cat-meeting-tint); color: var(--cat-meeting); }
   .choice-pill.active[data-val="internal"] { border-color: var(--cat-internal); background: var(--cat-internal-tint); color: var(--cat-internal); }
   .choice-pill.active[data-val="broadcast"] { border-color: var(--cat-broadcast); background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
+  .choice-pill.active[data-val="leave"] { border-color: var(--cat-leave); background: var(--cat-leave-tint); color: var(--cat-leave); }
   .choice-pill.active[data-val="confirmed"] { border-color: var(--text); background: var(--text); color: var(--bg); }
   .choice-pill.active[data-val="draft"] { border: 1.5px dashed var(--text); background: var(--surface-2); color: var(--text); }
 
@@ -809,6 +818,7 @@
       <button class="cat-chip" data-cat="meeting"><span class="dot"></span>거래처 미팅</button>
       <button class="cat-chip" data-cat="internal"><span class="dot"></span>내부 회의</button>
       <button class="cat-chip" data-cat="broadcast"><span class="dot"></span>방송</button>
+      <button class="cat-chip" data-cat="leave"><span class="dot"></span>연차</button>
     </div>
   </section>
 
@@ -858,10 +868,11 @@
 
     <div class="form-field">
       <span class="form-label">구분</span>
-      <div class="choice-grid cols-3" id="catChoices">
+      <div class="choice-grid cols-2" id="catChoices">
         <button type="button" class="choice-pill active" data-val="meeting">거래처 미팅</button>
         <button type="button" class="choice-pill" data-val="internal">내부 회의</button>
         <button type="button" class="choice-pill" data-val="broadcast">방송</button>
+        <button type="button" class="choice-pill" data-val="leave">연차</button>
       </div>
     </div>
 
@@ -903,7 +914,8 @@
   const CAT_LABELS = {
     meeting: "거래처 미팅",
     internal: "내부 회의",
-    broadcast: "방송"
+    broadcast: "방송",
+    leave: "연차"
   };
 
   const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
@@ -1239,6 +1251,9 @@
     document.querySelectorAll("#statusChoices .choice-pill").forEach(p => {
       p.classList.toggle("active", p.dataset.val === state.formStatus);
     });
+    inputTitleEl.placeholder = state.formCat === "leave"
+      ? "예: 연차 / 오전 반차 (비워두면 '연차'로 저장)"
+      : "예: A사 1차 미팅 / 홈쇼핑 라이브";
   }
 
   function openModal(ev) {
@@ -1337,8 +1352,11 @@
   });
 
   document.getElementById("saveBtn").addEventListener("click", () => {
-    const title = inputTitleEl.value.trim();
+    let title = inputTitleEl.value.trim();
     const date = inputDateEl.value;
+    if (!title && state.formCat === "leave") {
+      title = "연차";
+    }
     if (!title) {
       inputTitleEl.focus();
       inputTitleEl.style.borderColor = "var(--sun)";
