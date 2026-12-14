@@ -28,6 +28,8 @@
     --cat-internal-tint: rgba(5, 150, 105, 0.10);
     --cat-broadcast: #EA580C;
     --cat-broadcast-tint: rgba(234, 88, 12, 0.10);
+    --cat-broadcast_meeting: #0891B2;
+    --cat-broadcast_meeting-tint: rgba(8, 145, 178, 0.10);
     --cat-leave: #7C3AED;
     --cat-leave-tint: rgba(124, 58, 237, 0.10);
     --cat-onetv: #E11D48;
@@ -58,6 +60,8 @@
       --cat-internal-tint: rgba(52, 211, 153, 0.16);
       --cat-broadcast: #FB923C;
       --cat-broadcast-tint: rgba(251, 146, 60, 0.16);
+      --cat-broadcast_meeting: #22D3EE;
+      --cat-broadcast_meeting-tint: rgba(34, 211, 238, 0.16);
       --cat-leave: #A78BFA;
       --cat-leave-tint: rgba(167, 139, 250, 0.16);
       --cat-onetv: #FB7185;
@@ -246,6 +250,7 @@
   .cat-chip[data-cat="meeting"].active { border-color: var(--cat-meeting); color: var(--cat-meeting); background: var(--cat-meeting-tint); }
   .cat-chip[data-cat="internal"].active { border-color: var(--cat-internal); color: var(--cat-internal); background: var(--cat-internal-tint); }
   .cat-chip[data-cat="broadcast"].active { border-color: var(--cat-broadcast); color: var(--cat-broadcast); background: var(--cat-broadcast-tint); }
+  .cat-chip[data-cat="broadcast_meeting"].active { border-color: var(--cat-broadcast_meeting); color: var(--cat-broadcast_meeting); background: var(--cat-broadcast_meeting-tint); }
   .cat-chip[data-cat="leave"].active { border-color: var(--cat-leave); color: var(--cat-leave); background: var(--cat-leave-tint); }
   .cat-chip[data-cat="onetv"].active { border-color: var(--cat-onetv); color: var(--cat-onetv); background: var(--cat-onetv-tint); }
 
@@ -373,6 +378,7 @@
   .ev-pill.cat-meeting { --c: var(--cat-meeting); --ct: var(--cat-meeting-tint); }
   .ev-pill.cat-internal { --c: var(--cat-internal); --ct: var(--cat-internal-tint); }
   .ev-pill.cat-broadcast { --c: var(--cat-broadcast); --ct: var(--cat-broadcast-tint); }
+  .ev-pill.cat-broadcast_meeting { --c: var(--cat-broadcast_meeting); --ct: var(--cat-broadcast_meeting-tint); }
   .ev-pill.cat-leave { --c: var(--cat-leave); --ct: var(--cat-leave-tint); }
   .ev-pill.cat-onetv { --c: var(--cat-onetv); --ct: var(--cat-onetv-tint); }
 
@@ -566,6 +572,7 @@
   .ev-card.cat-meeting { border-left: 4px solid var(--cat-meeting); }
   .ev-card.cat-internal { border-left: 4px solid var(--cat-internal); }
   .ev-card.cat-broadcast { border-left: 4px solid var(--cat-broadcast); }
+  .ev-card.cat-broadcast_meeting { border-left: 4px solid var(--cat-broadcast_meeting); }
   .ev-card.cat-leave { border-left: 4px solid var(--cat-leave); }
   .ev-card.cat-onetv { border-left: 4px solid var(--cat-onetv); }
 
@@ -592,6 +599,7 @@
   .cat-meeting .tag-cat { background: var(--cat-meeting-tint); color: var(--cat-meeting); }
   .cat-internal .tag-cat { background: var(--cat-internal-tint); color: var(--cat-internal); }
   .cat-broadcast .tag-cat { background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
+  .cat-broadcast_meeting .tag-cat { background: var(--cat-broadcast_meeting-tint); color: var(--cat-broadcast_meeting); }
   .cat-leave .tag-cat { background: var(--cat-leave-tint); color: var(--cat-leave); }
   .cat-onetv .tag-cat { background: var(--cat-onetv-tint); color: var(--cat-onetv); }
 
@@ -752,6 +760,7 @@
   .choice-pill.active[data-val="meeting"] { border-color: var(--cat-meeting); background: var(--cat-meeting-tint); color: var(--cat-meeting); }
   .choice-pill.active[data-val="internal"] { border-color: var(--cat-internal); background: var(--cat-internal-tint); color: var(--cat-internal); }
   .choice-pill.active[data-val="broadcast"] { border-color: var(--cat-broadcast); background: var(--cat-broadcast-tint); color: var(--cat-broadcast); }
+  .choice-pill.active[data-val="broadcast_meeting"] { border-color: var(--cat-broadcast_meeting); background: var(--cat-broadcast_meeting-tint); color: var(--cat-broadcast_meeting); }
   .choice-pill.active[data-val="leave"] { border-color: var(--cat-leave); background: var(--cat-leave-tint); color: var(--cat-leave); }
   .choice-pill.active[data-val="onetv"] { border-color: var(--cat-onetv); background: var(--cat-onetv-tint); color: var(--cat-onetv); }
   .choice-pill.active[data-val="confirmed"] { border-color: var(--text); background: var(--text); color: var(--bg); }
@@ -829,9 +838,10 @@
         <button class="seg-btn" data-status="draft">가안</button>
       </div>
       <button class="cat-chip active" data-cat="all">전체</button>
-      <button class="cat-chip" data-cat="meeting"><span class="dot"></span>거래처 미팅</button>
+      <button class="cat-chip" data-cat="meeting"><span class="dot"></span>협력사 미팅</button>
       <button class="cat-chip" data-cat="internal"><span class="dot"></span>내부 회의</button>
       <button class="cat-chip" data-cat="broadcast"><span class="dot"></span>방송</button>
+      <button class="cat-chip" data-cat="broadcast_meeting"><span class="dot"></span>방송 미팅</button>
       <button class="cat-chip" data-cat="leave"><span class="dot"></span>연차</button>
       <button class="cat-chip" data-cat="onetv"><span class="dot"></span>원티비 녹화</button>
     </div>
@@ -884,9 +894,10 @@
     <div class="form-field">
       <span class="form-label">구분</span>
       <div class="choice-grid cols-2" id="catChoices">
-        <button type="button" class="choice-pill active" data-val="meeting">거래처 미팅</button>
+        <button type="button" class="choice-pill active" data-val="meeting">협력사 미팅</button>
         <button type="button" class="choice-pill" data-val="internal">내부 회의</button>
         <button type="button" class="choice-pill" data-val="broadcast">방송</button>
+        <button type="button" class="choice-pill" data-val="broadcast_meeting">방송 미팅</button>
         <button type="button" class="choice-pill" data-val="leave">연차</button>
         <button type="button" class="choice-pill" data-val="onetv">원티비 녹화</button>
       </div>
@@ -928,9 +939,10 @@
 <script>
 (function () {
   const CAT_LABELS = {
-    meeting: "거래처 미팅",
+    meeting: "협력사 미팅",
     internal: "내부 회의",
     broadcast: "방송",
+    broadcast_meeting: "방송 미팅",
     leave: "연차",
     onetv: "원티비 녹화"
   };
